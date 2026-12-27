@@ -17,9 +17,31 @@ async function deliver(url,message) {
     await wait()
     check()
     if (!editor.isConnected || read() !== message.trim()) throw Error('입력 내용을 확인할 수 없습니다.')
-    const buttons = visible('button[data-testid="send-button"],button[aria-label="Send"],button[aria-label="보내기"]')
-    if (buttons.length !== 1 || buttons[0].disabled) throw Error('전송 버튼을 확인하세요.')
-    buttons[0].click()
+    let button
+    for (let attempt=0;attempt<12;attempt++) {
+      check()
+      if (!editor.isConnected || read() !== message.trim()) throw Error('초안이 변경되어 중단했습니다.')
+      const candidates = visible('button').filter(el => {
+        const label = el.getAttribute('aria-label') || el.title || ''
+        return !el.matches(':disabled,[aria-disabled="true"]') &&
+          (el.dataset.testid === 'send-button' || /^(send( message| prompt| follow-up)?|보내기|메시지 보내기|전송)$/i.test(label.trim()))
+      })
+      if (candidates.length === 1) {
+        button = candidates[0]
+        break
+      }
+      const form = editor.closest('form')
+      const submits = form ? [...form.querySelectorAll('button[type="submit"]')].filter(el =>
+        el.getClientRects().length && !el.matches(':disabled,[aria-disabled="true"]') &&
+        !el.getAttribute('aria-label') && !el.title && !el.innerText.trim() && el.querySelector('svg')) : []
+      if (!candidates.length && submits.length === 1) {
+        button = submits[0]
+        break
+      }
+      await wait()
+    }
+    if (!button) throw Error('전송 버튼 미확인 · 열린 탭에서 초안을 확인하세요.')
+    button.click()
     for (let j=0;j<30;j++) {
       await wait()
       check()
