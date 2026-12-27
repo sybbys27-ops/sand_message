@@ -1,0 +1,25 @@
+{
+  "name": "sand_message",
+  "version": "1.0.0",
+  "description": "codex cloud에 메시지 전송",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sybbys27-ops/sand_message.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sybbys27-ops/sand_message/issues"
+  },
+  "homepage": "https://github.com/sybbys27-ops/sand_message#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

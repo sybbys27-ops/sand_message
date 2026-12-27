@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덱스에게 알리기</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f6;color:#142f39;font:16px system-ui;margin:0}
+main{max-width:660px;margin:5vh auto;padding:28px;background:white;border-radius:18px}
+h1{margin:0 0 24px;font-size:27px}label,details{display:block;margin:16px 0 6px}
+input,select,textarea,button{font:inherit;border:1px solid #bccdd3;padding:11px;border-radius:8px;width:100%;margin-top:6px}
+button{cursor:pointer;background:#edf5f5;color:#125452;font-weight:bold}
+section{display:flex;gap:8px}section button{width:85px;flex:none}
+textarea{resize:vertical}#send{background:#00685c;color:white;padding:14px}
+button:disabled{opacity:.55}output{display:block;margin-top:16px;color:#805017}summary{cursor:pointer}
+</style>
+<main><h1>덱스에게 알리기</h1>
+<label for="list">저장한 클라우드 스레드</label>
+<section><select id="list"></select><button id="remove">삭제</button></section>
+<label>스레드 이름<input id="alias" maxlength="90" placeholder="Set up PixelCarRunner"></label>
+<label for="target">Thread ID 또는 챗 주소</label>
+<section><input id="target" placeholder="https://chatgpt.com/local/…"><button id="save">저장</button></section>
+<label>메시지<textarea rows="7" maxlength="8000" id="body"></textarea></label>
+<button id="send">메시지 보내기</button><output id="status" role="status"></output>
+<details><summary>Chrome 확장 프로그램 연결</summary><label>확장 프로그램 ID<input id="ext" maxlength="32"></label></details>
+</main><script src="/app.js"></script></html>
