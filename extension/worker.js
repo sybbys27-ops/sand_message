@@ -48,7 +48,7 @@ async function send({id,message}) {
 }
 
 chrome.runtime.onMessageExternal.addListener((request,sender,reply) => {
-  if (sender.origin !== 'http://127.0.0.1:3000' || sender.frameId !== 0) return false
+  if (!['http://127.0.0.1:3000', 'https://sand-message-psi.vercel.app'].includes(sender.origin) || sender.frameId !== 0) return false
   send(request).then(reply).catch(error => reply({ok:false,error:error.message}))
   return true
 })

@@ -10,7 +10,8 @@
   ],
   "externally_connectable": {
     "matches": [
-      "http://127.0.0.1/*"
+      "http://127.0.0.1/*",
+      "https://sand-message-psi.vercel.app/*"
     ]
   },
   "background": {

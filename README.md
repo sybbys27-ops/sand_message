@@ -19,7 +19,4 @@ Chrome에서 대상 계정으로 ChatGPT에 로그인하고 chrome://extensions 
 ## Vercel
 
 GitHub 저장소를 Express 프로젝트로 가져오고 배포 보호를 설정하세요.
-extension/manifest.json의 externally_connectable.matches에 실제 배포 주소(https://도메인/*)를,
-extension/worker.js의 허용 출처에 같은 주소(https://도메인)를 지정하고 확장을 다시 로드하세요.
-신뢰하는 단일 운영 도메인만 허용하세요. 해당 사이트에서 로그인된 계정으로 전송을 요청할 수 있습니다.
-배포 주소가 달라지면 스레드 목록과 확장 ID를 다시 등록합니다.
+운영 주소 https://sand-message-psi.vercel.app 와 로컬 주소를 허용합니다. 확장 프로그램을 다시 로드하세요.

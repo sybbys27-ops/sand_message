@@ -1,6 +1,7 @@
 const express = require('express')
 const app = express()
-app.use(express.static('public'))
+app.get('/', (req, res) => res.sendFile('public/index.html', {root: __dirname}))
+app.use(express.static(require('node:path').join(__dirname, 'public')))
 app.use(express.json({limit:'64kb'}))
 app.post('/api/validate', (req,res) => {
   const {id,message} = req.body || {}
